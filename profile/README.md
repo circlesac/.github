@@ -1,50 +1,36 @@
-# Circles
+# Circles, Inc. 🤖
 
-> Tools and services we build for ourselves at Circles — open-sourced when they might be useful to others.
+> **A fully automated company.** Humans only build the product. Everything else that keeps the company running is automated.
 
-대부분 TypeScript 로 짠 작은 CLI 들과, 그 CLI 들이 기대는 몇 개의 서비스로 이루어져 있습니다. 사내 워크플로우(Slack, Notion, Jira, Asana, AWS, Cloudflare, …)를 터미널에서 끝내는 게 목표입니다.
+## Projects
 
-설치는 대부분 Homebrew tap 한 줄로 됩니다:
+- 🌐 **[crcl-cli](https://github.com/circlesac/crcl-cli)** — The Circles CLI itself: org / API key management and circles.ac OAuth
+- 💬 **[holla-cli](https://github.com/circlesac/holla-cli)** — Almost all of Slack: chat / channels / files / pins / reminders / reactions + raw API passthrough, multi-workspace
+- 📓 **[notas-cli](https://github.com/circlesac/notas-cli)** — Multi-provider notes & docs CLI. Notion first (DB / page / block / comment / search), with an OAuth relay on Cloudflare Workers
+- 📧 **[mogcli](https://github.com/circlesac/mogcli)** 🍴 — Microsoft 365 CLI (Go): Mail, Calendar, Drive, Teams, Tasks, Contacts, Word, PowerPoint, Excel, OneNote. Fork of [visionik/mogcli](https://github.com/visionik/mogcli)
+- 📋 **[tsk-cli](https://github.com/circlesac/tsk-cli)** — Unified task CLI. Today: Jira (reuses acli's keychain token); GitHub / Asana / Google Tasks / Reminders in progress
+- ✅ **[asana](https://github.com/circlesac/asana)** — Asana CLI (Go): PKCE OAuth + task / project / team / timesheet
+- 👥 **[flex-cli](https://github.com/circlesac/flex-cli)** — [Flex](https://flex.team) HR CLI: users / org tree, time-off and schedule lookup, approval doc download and attachment upload (S3 presigned)
+- 🎛️ **[slack2-cli](https://github.com/circlesac/slack2-cli)** — Slack app lifecycle: create / import / install / update with automatic manifest fetch
+- 🔐 **[vlt-cli](https://github.com/circlesac/vlt-cli)** — `op`-compatible secrets CLI. Talks to Circles Vault over the 1Password Connect protocol
+- 🗄️ **vault** 🔒 — Backend service for vlt-cli. Stores secrets, exposes a 1Password Connect–compatible API
+- 🤫 **[shh-env](https://github.com/circlesac/shh-env)** — Run any command with secrets injected from the OS keychain — no `.env` files
+- 🔑 **[aws-sts-login](https://github.com/circlesac/aws-sts-login)** — Captures AWS Console STS temporary credentials via browser automation. MFA TOTP, `credential_process` mode
+- 🔑 **[samltoawsstskeys](https://github.com/circlesac/samltoawsstskeys)** 🍴 — Chrome extension that turns a SAML 2.0 assertion into AWS STS keys. Fork of [prolane/samltoawsstskeys](https://github.com/prolane/samltoawsstskeys)
+- 🚇 **[cgrok](https://github.com/circlesac/cgrok)** — ngrok-compatible interface over Cloudflare Tunnel. React + Ink TUI
+- 📦 **[oneup](https://github.com/circlesac/oneup)** — CalVer versioning (Rust). Handles npm packages and Rust crates, ships with a Claude Code skill and a Pi plugin
+- 🧹 **[lint](https://github.com/circlesac/lint)** — Zero-config linter. ESLint + Prettier + Biome in one shot, with shared configs
+- 🏖️ **[sandbox](https://github.com/circlesac/sandbox)** — E2B SDK-compatible control plane. Pick Docker / Shuru microVM / Tart macOS VM as the backend; envd-lite (Go) runs inside the VM
+- 🧩 **[opencode-claude-skills](https://github.com/circlesac/opencode-claude-skills)** — Auto-loads Claude Code skills from `.claude/skills/` and the plugin cache as OpenCode tools
+- 🧠 **skills** 🔒 — Cross-agent skill packs we use across Pi, Claude Code, and OpenClaw. The successor to mcp-docs-server
+- 🚦 **prism** 🔒 — LLM routing proxy with multi-provider load balancing and failover
+- 🪲 **entropy** 🔒 — Sentry-compatible error tracking and metrics backend
+- 🍺 **[homebrew-tap](https://github.com/circlesac/homebrew-tap)** — Brew tap for the CLIs above (currently 12 formulas)
 
-```sh
-brew tap circlesac/tap
-brew install <name>
-```
+## Legacy Works
 
----
+Earlier-generation tools. Archived — either superseded by something better or done their job.
 
-## CLIs
-
-### Workspace & Communication
-- **[holla-cli](https://github.com/circlesac/holla-cli)** — Feature-complete Slack CLI (메시지/스레드/검색/canvas)
-- **[notas-cli](https://github.com/circlesac/notas-cli)** — Feature-complete Notion CLI (OAuth 지원)
-- **[mogcli](https://github.com/circlesac/mogcli)** — Microsoft Graph CLI (Mail, Calendar, OneDrive, To-Do, Contacts)
-- **[slack2-cli](https://github.com/circlesac/slack2-cli)** — Slack 앱 라이프사이클 CLI (생성/설치/관리)
-- **[asana](https://github.com/circlesac/asana)** — Asana 터미널 클라이언트
-
-### Tasks & HR
-- **[tsk-cli](https://github.com/circlesac/tsk-cli)** — 통합 태스크 매니저 (Jira / Asana / GitHub Issues …)
-- **[flex-cli](https://github.com/circlesac/flex-cli)** — Flex HR CLI (유저 검색, 조직도, 크레덴셜)
-
-### Cloud & DevEx
-- **[crcl-cli](https://github.com/circlesac/crcl-cli)** — Circles 본체 CLI (org / API key / circles.ac 인증)
-- **[vlt-cli](https://github.com/circlesac/vlt-cli)** — 1Password 호환 시크릿 CLI (Circles Vault 연동)
-- **[shh-env](https://github.com/circlesac/shh-env)** — OS 키체인의 시크릿을 env 로 주입해 명령 실행 (`.env` 없이)
-- **[aws-sts-login](https://github.com/circlesac/aws-sts-login)** — 브라우저 자동화로 AWS Console STS 임시 자격증명 캡처
-- **[cgrok](https://github.com/circlesac/cgrok)** — Cloudflare 기반 ngrok 호환 터널
-- **[oneup](https://github.com/circlesac/oneup)** — CalVer 기반 버전 관리 (Rust)
-- **[lint](https://github.com/circlesac/lint)** — ESLint + Prettier + Biome 을 묶은 zero-config 린터
-
----
-
-## Solutions & Libraries
-
-- **[sandbox](https://github.com/circlesac/sandbox)** — Docker / E2B / CodeSandbox / CF Sandbox 위에 얹는 thin abstraction (Padawan compute 용)
-- **[opencode-claude-skills](https://github.com/circlesac/opencode-claude-skills)** — Claude Code skills 를 OpenCode tool 로 로드하는 미니멀 플러그인
-- **[homebrew-tap](https://github.com/circlesac/homebrew-tap)** — 위 CLI 들의 Homebrew tap
-
----
-
-## Stack
-
-대부분 **TypeScript + Bun**, 배포는 **Homebrew tap / npm / GitHub Releases**, 런타임 인프라는 **Cloudflare Workers** 위주입니다.
+- 📚 **[mcp-docs-server](https://github.com/circlesac/mcp-docs-server)** — Serves Markdown docs as an MCP server and ships them on npm. Replaced by the SKILL.md-based `skills` repo
+- 🐳 **[docker-cursor-agent](https://github.com/circlesac/docker-cursor-agent)** — Docker wrapper for running cursor-agent in a container, plus an MCP config generator
+- 📦 **sdkify** 🔒 — DB schema → SDK auto-generation and publishing
