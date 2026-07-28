@@ -16,7 +16,7 @@
 - 🎛️ **[slack2-cli](https://github.com/circlesac/slack2-cli)** — Slack app lifecycle: create / import / install / update with automatic manifest fetch
 - 🐙 **[gh2-cli](https://github.com/circlesac/gh2-cli)** — GitHub App lifecycle CLI (the GitHub mirror of slack2-cli)
 - 🔑 **[aws-sts-login](https://github.com/circlesac/aws-sts-login)** — Captures AWS Console STS temporary credentials via browser automation. MFA TOTP, `credential_process` mode
-- 🔐 **[cvlt](https://github.com/circlesac/cvlt)** — Official CLI for Circles Vault. 1Password `op://`-compatible plus `vlt://` GitHub-Secrets-style refs (`read` / `inject` / `run`). The vlt-cli that supersedes shh-env
+- 🔐 **[cvlt](https://github.com/circlesac/cvlt-cli)** — Official CLI for Circles Vault. 1Password `op://`-compatible plus `vlt://` GitHub-Secrets-style refs (`read` / `inject` / `run`). The vlt-cli that supersedes shh-env
 - 🕵️ **[nosnitch-cli](https://github.com/circlesac/nosnitch-cli)** — *Is your coding agent snitching your code to model training?* Reads the actual account state of codex-cli / ChatGPT-web and reports training-share ON/OFF — fully local
 - 🚇 **[cgrok](https://github.com/circlesac/cgrok)** — ngrok-compatible interface over Cloudflare Tunnel. React + Ink TUI
 - 📦 **[oneup](https://github.com/circlesac/oneup)** — CalVer versioning (Rust). Handles npm packages and Rust crates, ships with a Claude Code skill and a Pi plugin
